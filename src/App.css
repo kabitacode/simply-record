@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface text-white m-0 overflow-hidden select-none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-3 rounded-full;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-1 border border-border rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-hover active:scale-95 text-white font-medium
+           rounded-xl px-5 py-2.5 text-sm transition-all duration-150 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-surface-2 border border-border hover:border-border-hover
+           text-white/60 hover:text-white/90 font-medium rounded-xl px-4 py-2
+           text-sm transition-all duration-150 cursor-pointer;
+  }
+
+  .source-chip {
+    @apply flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium
+           border transition-all duration-150 cursor-pointer;
+  }
+
+  .source-chip-active {
+    @apply bg-accent-muted border-accent/40 text-accent;
+  }
+
+  .source-chip-inactive {
+    @apply bg-surface-2 border-border text-white/50 hover:border-border-hover hover:text-white/70;
+  }
+}
+
+[data-tauri-drag-region] {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+[data-tauri-drag-region] * {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+@keyframes recording-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 69, 69, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(232, 69, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 69, 69, 0);
+  }
+}
+
+.recording-pulse {
+  animation: recording-ring 1.5s ease-out infinite;
+}
+
+@keyframes timer-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.timer-dot {
+  animation: timer-dot 1s ease-in-out infinite;
+}

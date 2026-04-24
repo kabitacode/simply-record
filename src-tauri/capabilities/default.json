@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    "dialog:allow-save",
+    "dialog:allow-open",
+    "fs:default",
+    "fs:allow-write-binary-file",
+    "fs:allow-read-file",
+    "fs:scope-download",
+    "fs:scope-video",
+    "fs:scope-desktop",
+    "fs:scope-document",
+    "shell:allow-open"
+  ]
+}
